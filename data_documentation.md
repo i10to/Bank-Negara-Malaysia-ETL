@@ -1,8 +1,7 @@
 #BNM Data Documentation
 
-BNM contains multiple datasets that can accessed using their APIs (source : https://apikijangportal.bnm.gov.my/)
-But this repository specifically uses the data not from the previously shared link. But from data.gov.my,
-specifically the 'Daily Exchange Rates (1700)' (source : https://data.gov.my/data-catalogue/exchangerates_daily_1700?rate_type=buying&visual=table)
+BNM contains multiple datasets that can accessed using their APIs (source : https://data.gov.my/data-catalogue)
+specifically the 'Daily Exchange Rates (1700)' that one can get from finding 'Daily Exchange Rates (1700)' under 'Foreign Exchange' from 'Financial Markets'(source : https://data.gov.my/data-catalogue/exchangerates_daily_1700?rate_type=buying&visual=table)
 
 TLDR: An exchange of Malaysian Ringgit with other currencies. 
 
