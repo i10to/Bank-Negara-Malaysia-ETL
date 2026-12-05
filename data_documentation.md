@@ -5,8 +5,8 @@ specifically the 'Daily Exchange Rates (1700)' that one can get from finding 'Da
 
 TLDR: An exchange of Malaysian Ringgit with other currencies. 
 
-The link showed daily exchange rates of Malaysian Ringgit with 27 other currencies tracked from December Last year (2025-12-03)
-Until the recent date (2026-12-03). The data consists of 29 variables explained below:
+The link showed daily exchange rates of Malaysian Ringgit with 27 other currencies tracked from 2003-05-0
+Until the recent date (2026-12-04). The data consists of 29 variables explained below:
 
 1. date (yyyy-mm-dd):
    The date of the exchange being conducted ?
