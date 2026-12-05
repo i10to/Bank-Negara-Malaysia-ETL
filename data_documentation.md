@@ -8,21 +8,50 @@ TLDR: An exchange of Malaysian Ringgit with other currencies.
 The link showed daily exchange rates of Malaysian Ringgit with 27 other currencies tracked from December Last year (2025-12-03)
 Until the recent date (2026-12-03). The data consists of 29 variables explained below:
 
-1. date (yyyy/mm/dd):
+1. date (yyyy-mm-dd):
    The date of the exchange being conducted ?
    
 2. rate_type (string) : What they do with their Ringgits, that consists of 3 values
    - Buying, buying Ringgit using foreign currency
    - Selling, selling Ringgit using foreign currency
-   - Midpoint, the midpoint of both
+   - Middle, the midpoint of both
   
-3. currency_code (float):
-   This variable consisting of 27 country codes with their rate of exchange against Ringgit, higher value indicates
-   depreciation, lower values indicate an appreciation<br><br>
-   Depreciation: Currency depreciation is the loss of value of a country's currency with respect to one or more foreign reference currencies
-   source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)<br><br>
-   Appreciation: Currency appreciation in the same context is an increase in the value of the currency. Short-term changes in the value of a currency are reflected in changes in the exchange rate.
-   source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)
+3. 27 currency code (float):
+   There are 27 variables of country codes, from:
+   1. aed
+   2. aud
+   3. bnd
+   4. cad
+   5. chf
+   6. cny
+   7. egp
+   8. eur
+   9. gbp
+   10. hkd
+   11. idr
+   12. inr
+   13. jpy
+   14. khr
+   15. krw
+   16. mmk
+   17. npr
+   18. nzd
+   19. php
+   20. pkr
+   21. sar
+   22. sgd
+   23. thb
+   24. twd
+   25. usd
+   26. vnd
+   27. xdr
+The values on each country indicates the worth Ringgit per 1 unit to its' country currency.
+Higher values indicates depreciation, meaning ringgit got weaker.<br><br>
+Depreciation: Currency depreciation is the loss of value of a country's currency with respect to one or more foreign reference currencies
+source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)<br><br>
+Lower values indicates an appreciation, meaning ringgit got stronger<br><br>
+Appreciation: Currency appreciation in the same context is an increase in the value of the currency. Short-term changes in the value of a currency are reflected in changes in the exchange rate.
+source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)
    
 
 Reference:
