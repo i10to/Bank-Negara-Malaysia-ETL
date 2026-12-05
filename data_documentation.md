@@ -1,61 +1,89 @@
-#BNM Data Documentation
+# BNM Data Documentation
 
-BNM contains multiple datasets that can accessed using their APIs (source : https://data.gov.my/data-catalogue)
-specifically the 'Daily Exchange Rates (1700)' that one can get from finding 'Daily Exchange Rates (1700)' under 'Foreign Exchange' from 'Financial Markets'(source : https://data.gov.my/data-catalogue/exchangerates_daily_1700?rate_type=buying&visual=table)
+## Source
 
-TLDR: An exchange of Malaysian Ringgit with other currencies. 
+- **Dataset:** Daily Exchange Rates (1700), published by Bank Negara Malaysia (BNM) on Malaysia's open data portal. On the site it's under Financial Markets > Foreign Exchange.
+- **Page:** https://data.gov.my/data-catalogue/exchangerates_daily_1700
+- **API endpoint:** `https://api.data.gov.my/data-catalogue?id=exchangerates_daily_1700`. No API key or special header is needed.
+- **Coverage:** business days from 2003-05-02 to the latest available date (2026-12-04 when last checked).
+- **Update frequency:** once per business day. There are no rows for weekends or Malaysian public holidays.
 
-The link showed daily exchange rates of Malaysian Ringgit with 27 other currencies tracked from 2003-05-0
-Until the recent date (2026-12-04). The data consists of 29 variables explained below:
+**TL;DR:** the value of 27 foreign currencies in Malaysian Ringgit (MYR), recorded at 5:00pm each business day.
 
-1. date (yyyy-mm-dd):
-   The date of the exchange being conducted ?
-   
-2. rate_type (string) : What they do with their Ringgits, that consists of 3 values
-   - Buying, buying Ringgit using foreign currency
-   - Selling, selling Ringgit using foreign currency
-   - Middle, the midpoint of both
-  
-3. 27 currency code (float):
-   There are 27 variables of country codes, from:
-   1. aed
-   2. aud
-   3. bnd
-   4. cad
-   5. chf
-   6. cny
-   7. egp
-   8. eur
-   9. gbp
-   10. hkd
-   11. idr
-   12. inr
-   13. jpy
-   14. khr
-   15. krw
-   16. mmk
-   17. npr
-   18. nzd
-   19. php
-   20. pkr
-   21. sar
-   22. sgd
-   23. thb
-   24. twd
-   25. usd
-   26. vnd
-   27. xdr<br><br>
+## Structure
 
-The values on each country indicates the worth Ringgit per 1 unit to its' country currency.
-Higher values indicates depreciation, meaning ringgit got weaker.<br><br>
-Depreciation: Currency depreciation is the loss of value of a country's currency with respect to one or more foreign reference currencies
-source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)<br><br>
-Lower values indicates an appreciation, meaning ringgit got stronger<br><br>
-Appreciation: Currency appreciation in the same context is an increase in the value of the currency. Short-term changes in the value of a currency are reflected in changes in the exchange rate.
-source (https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation)
-   
+Each row is **one date and one rate type**, so every business day has 3 rows (buying, middle, selling). Each currency is its own column. The data is in "wide" format, which will need reshaping in the transform step.
 
-Reference:
-https://data.gov.my/data-catalogue/exchangerates_daily_1700?rate_type=buying&visual=table
-https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation
-   
+The data has 29 columns:
+
+### 1. `date` (string, `yyyy-mm-dd`)
+
+The business day the rates apply to. The rates are fixed by BNM at 5:00pm (17:00) Malaysia time, which is where "1700" in the dataset name comes from.
+
+### 2. `rate_type` (string)
+
+There are 3 possible values. Buying and selling are from the **bank's point of view**:
+
+| Value | Meaning | Example (USD, 2026-12-02) |
+|---|---|---|
+| `buying` | The rate at which the bank buys the foreign currency from you. You hand over 1 USD and receive this many ringgit. | 4.1610 |
+| `selling` | The rate at which the bank sells the foreign currency to you. You pay this many ringgit to receive 1 USD. | 4.1660 |
+| `middle` | The midpoint between buying and selling. Use this one for analysis and trends. | 4.1635 |
+
+`buying` is always the lowest and `selling` the highest. The gap between them (the spread) is the bank's margin.
+
+### 3. Currency columns (float, 27 columns)
+
+The value is **how many ringgit 1 unit of the foreign currency is worth**.
+
+| Column | Currency |
+|---|---|
+| `aed` | UAE Dirham |
+| `aud` | Australian Dollar |
+| `bnd` | Brunei Dollar |
+| `cad` | Canadian Dollar |
+| `chf` | Swiss Franc |
+| `cny` | Chinese Yuan |
+| `egp` | Egyptian Pound |
+| `eur` | Euro |
+| `gbp` | British Pound |
+| `hkd` | Hong Kong Dollar |
+| `idr` | Indonesian Rupiah |
+| `inr` | Indian Rupee |
+| `jpy` | Japanese Yen |
+| `khr` | Cambodian Riel |
+| `krw` | South Korean Won |
+| `mmk` | Myanmar Kyat |
+| `npr` | Nepalese Rupee |
+| `nzd` | New Zealand Dollar |
+| `php` | Philippine Peso |
+| `pkr` | Pakistani Rupee |
+| `sar` | Saudi Riyal |
+| `sgd` | Singapore Dollar |
+| `thb` | Thai Baht |
+| `twd` | New Taiwan Dollar |
+| `usd` | US Dollar |
+| `vnd` | Vietnamese Dong |
+| `xdr` | Special Drawing Rights (IMF). This isn't a country's currency. It's a reserve asset created by the International Monetary Fund and valued against a basket of major currencies. |
+
+**How to read a change in value:**
+- **Value goes up**: the ringgit has **depreciated** (got weaker) against that currency, because 1 unit of it now costs more ringgit.
+- **Value goes down**: the ringgit has **appreciated** (got stronger).
+
+For example, USD went from 3.80 (2003-05-02) to about 4.16 (2026-12-02), so the ringgit is weaker against the US dollar than it was in 2003.
+
+Some currencies are tiny per unit (for example `idr` ≈ 0.000226 and `vnd` ≈ 0.000159), so keep full decimal precision and don't round them.
+
+## Data quality notes
+
+- **`xdr` is only filled on `middle` rows.** It's null on `buying` and `selling` rows.
+- **Not every currency exists for the whole history.** In 2003, `aed`, `aud`, `cad`, `cny`, `egp`, `inr`, `krw`, `mmk`, `npr`, `nzd` and `pkr` are null. They were added to the dataset later. Nulls in early years mean "not published yet", not missing data.
+- **No weekend or holiday rows.** If you ask the API for a date with no data, it returns the next available date. If nothing is available after it, it returns an empty list (`[]`).
+- **Lag:** the newest row is usually one or two business days behind today.
+
+## References
+
+- Dataset: https://data.gov.my/data-catalogue/exchangerates_daily_1700
+- API documentation: https://developer.data.gov.my/
+- Special Drawing Rights: https://www.imf.org/en/Topics/special-drawing-right
+- Currency appreciation and depreciation: https://en.wikipedia.org/wiki/Currency_appreciation_and_depreciation
