@@ -44,7 +44,8 @@ Until the recent date (2026-12-03). The data consists of 29 variables explained 
    24. twd
    25. usd
    26. vnd
-   27. xdr<br>
+   27. xdr<br><br>
+
 The values on each country indicates the worth Ringgit per 1 unit to its' country currency.
 Higher values indicates depreciation, meaning ringgit got weaker.<br><br>
 Depreciation: Currency depreciation is the loss of value of a country's currency with respect to one or more foreign reference currencies
