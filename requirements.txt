@@ -1,0 +1,13 @@
+# Libraries this project needs, one per line.
+# Rebuild the environment with:  pip install -r requirements.txt
+#
+# "==" pins an exact version, so everyone (and GitHub Actions)
+# gets the same behaviour you tested with.
+# Check the version you actually have with:  pip show requests
+# and change the number below to match it.
+
+requests==2.32.3
+
+# Add these when you reach the lesson that needs them:
+# pandas==...     (lesson 3: transform)
+# duckdb==...     (lesson 4: load)
